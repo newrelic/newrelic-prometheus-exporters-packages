@@ -24,6 +24,18 @@ integrations:
         # Queues to monitor (wildcards and ! to exclude are accepted) .ie  "PROD*,!DEV*"
         monitored_queues:
 
+        # Channels to monitor, same pattern rules. No channel metrics are collected when empty.
+        # monitored_channels: "*"
+
+        # Also report monitored channels with no current status (inactive, never started) as status 0.
+        # show_inactive_channels: true
+
+        # Durable subscriptions lift the 45-queue cap at the default MAXHANDS (256). The prefix must be unique per
+        # exporter; the two reply queues are different local queues.
+        # durable_sub_prefix: nri
+        # reply_queue: NRI.REPLY.1
+        # reply_queue2: NRI.REPLY.2
+
         # Port to expose scrape endpoint on, If this is not provided a random port will be used to launch the exporter
         exporter_port: 9157
         
