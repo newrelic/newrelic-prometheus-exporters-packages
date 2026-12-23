@@ -26,7 +26,7 @@ fi
 #  Build exporter
 
 curl -qsLO "https://public.dhe.ibm.com/ibmdl/export/pub/software/websphere/messaging/mqdev/redist/${ibmmq_client_libs_version}-IBM-MQC-Redist-Win64.zip"
-unzip "${ibmmq_client_libs_version}-IBM-MQC-Redist-Win64.zip" -d "IBM-MQC-Redist-Win64"
+powershell -NoProfile -Command "Expand-Archive -Path '${ibmmq_client_libs_version}-IBM-MQC-Redist-Win64.zip' -DestinationPath 'IBM-MQC-Redist-Win64'"
 export CGO_CFLAGS="-I$(cygpath -aw .)\\IBM-MQC-Redist-Win64\\tools\\c\\include -D_WIN64"
 export CGO_LDFLAGS="-L$(cygpath -aw .)\\IBM-MQC-Redist-Win64\\bin64 -lmqm"
 
