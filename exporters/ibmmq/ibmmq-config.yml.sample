@@ -24,6 +24,18 @@ integrations:
         # Queues to monitor (wildcards and ! to exclude are accepted) .ie  "PROD*,!DEV*"
         monitored_queues:
 
+        # Channels to monitor (wildcards only, no ! excludes). No channel metrics are collected when empty.
+        # monitored_channels: "*"
+
+        # Also report matching channels with no current status as status 0 (6 series per defined channel).
+        # collect_inactive_channels: true
+
+        # Lifts the 45-queue limit. Set all three: a unique prefix and two dedicated local reply queues per exporter
+        # (their messages are deleted at start-up). Delete the subscriptions (DELETE SUB) when you stop using it.
+        # durable_sub_prefix: nri
+        # reply_queue: NRI.REPLY.1
+        # reply_queue2: NRI.REPLY.2
+
         # Port to expose scrape endpoint on, If this is not provided a random port will be used to launch the exporter
         exporter_port: 9157
         

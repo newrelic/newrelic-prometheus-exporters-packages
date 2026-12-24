@@ -46,6 +46,25 @@
         "{{.config.monitored_subscriptions}}",
         {{end}}
 
+        {{ if .config.durable_sub_prefix}}
+        "--ibmmq.durableSubPrefix",
+        "{{.config.durable_sub_prefix}}",
+        {{end}}
+
+        {{ if .config.reply_queue}}
+        "--ibmmq.replyQueue",
+        "{{.config.reply_queue}}",
+        {{end}}
+
+        {{ if .config.reply_queue2}}
+        "--ibmmq.replyQueue2",
+        "{{.config.reply_queue2}}",
+        {{end}}
+
+        {{ if .config.collect_inactive_channels}}
+        "--ibmmq.showInactiveChannels",
+        {{end}}
+
         "--ibmmq.httpMetricPath",
         "/metrics",
 
