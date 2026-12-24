@@ -24,19 +24,14 @@ integrations:
         # Queues to monitor (wildcards and ! to exclude are accepted) .ie  "PROD*,!DEV*"
         monitored_queues:
 
-        # Channels to monitor (wildcards accepted, but not ! excludes). No channel metrics are collected when empty.
+        # Channels to monitor (wildcards only, no ! excludes). No channel metrics are collected when empty.
         # monitored_channels: "*"
 
-        # Also report matching channels with no current status (inactive, never started) as status 0. Adds 6 series
-        # for every defined channel that matches monitored_channels, SYSTEM.* included.
+        # Also report matching channels with no current status as status 0 (6 series per defined channel).
         # show_inactive_channels: true
 
-        # Durable subscriptions lift the 45-queue cap at the default MAXHANDS (256). Set all three keys together.
-        # The prefix must be unique per exporter. Each exporter needs its own two reply queues, defined as different
-        # local queues before starting (each is opened exclusively); their messages are deleted at start-up.
-        # Set MAXDEPTH on reply_queue to at least (20 + 8 * monitored queues) * 6. The subscriptions stay on the
-        # queue manager after the exporter stops: remove them with DELETE SUB (IBM's scripts/cleanDur.sh), or the
-        # reply queues fill up.
+        # Lifts the 45-queue limit. Set all three: a unique prefix and two dedicated local reply queues per exporter
+        # (their messages are deleted at start-up). Delete the subscriptions (DELETE SUB) when you stop using it.
         # durable_sub_prefix: nri
         # reply_queue: NRI.REPLY.1
         # reply_queue2: NRI.REPLY.2
