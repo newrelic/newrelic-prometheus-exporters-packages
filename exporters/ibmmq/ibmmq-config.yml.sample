@@ -28,7 +28,7 @@ integrations:
         # monitored_channels: "*"
 
         # Also report matching channels with no current status as status 0 (6 series per defined channel).
-        # show_inactive_channels: true
+        # collect_inactive_channels: true
 
         # Lifts the 45-queue limit. Set all three: a unique prefix and two dedicated local reply queues per exporter
         # (their messages are deleted at start-up). Delete the subscriptions (DELETE SUB) when you stop using it.

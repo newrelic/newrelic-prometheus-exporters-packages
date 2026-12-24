@@ -61,7 +61,7 @@
         "{{.config.reply_queue2}}",
         {{end}}
 
-        {{ if .config.show_inactive_channels}}
+        {{ if .config.collect_inactive_channels}}
         "--ibmmq.showInactiveChannels",
         {{end}}
 
