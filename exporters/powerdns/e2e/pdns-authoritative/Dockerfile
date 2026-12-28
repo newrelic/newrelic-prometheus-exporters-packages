@@ -1,4 +1,4 @@
-FROM ghcr.io/txqueuelen/powerdns-docker/powerdns:v4.9.20
+FROM ghcr.io/txqueuelen/powerdns-docker/powerdns:v4.9.21
 
 ADD start.sh /usr/local/bin/start.sh
 
