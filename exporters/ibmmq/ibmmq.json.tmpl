@@ -46,6 +46,10 @@
         "{{.config.monitored_subscriptions}}",
         {{end}}
 
+        {{ if .config.collect_inactive_channels}}
+        "--ibmmq.showInactiveChannels",
+        {{end}}
+
         "--ibmmq.httpMetricPath",
         "/metrics",
 
